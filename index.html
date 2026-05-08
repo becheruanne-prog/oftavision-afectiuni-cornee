@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Oftavision — Pagini Afecțiuni · Hi-fi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles-prod.css">
+<style>
+  body { background: #fff; }
+  /* Hide all wireframe-style banners */
+  .variant-banner, .url-tag { display: none !important; }
+  /* Page chrome: tabs */
+  .page-tabs {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 24px;
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  }
+  .page-tabs .pt-title { font-weight: 700; color: var(--ink); font-size: 14px; line-height: 1.1; margin-right: auto; display:flex; align-items:center; gap:10px;}
+  .page-tabs .pt-title small { display: block; font-family: var(--font-mono); font-size: 10px; font-weight: 400; color: var(--ink-3); margin-top: 3px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .page-tabs .pt-group {
+    display: flex; gap: 0; background: var(--bg-soft);
+    border-radius: 100px; padding: 4px;
+    border: 1px solid var(--line);
+  }
+  .page-tabs .pt-group button {
+    font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+    background: transparent; border: none;
+    padding: 7px 14px; border-radius: 100px; color: var(--ink-2);
+    cursor: pointer; transition: all 0.12s;
+    white-space: nowrap;
+  }
+  .page-tabs .pt-group button:hover { color: var(--ink); }
+  .page-tabs .pt-group button.active { background: var(--accent); color: #fff; }
+  .pt-divider { width: 1px; height: 22px; background: var(--line); }
+
+  /* Page content */
+  .prod-page { display: none; }
+  .prod-page.visible { display: block; }
+  
+  .prod-page-content { background: #fff; }
+  
+  /* URL pill */
+  .url-pill {
+    font-family: var(--font-mono); font-size: 11px;
+    color: var(--ink-3); background: var(--bg-soft);
+    padding: 5px 11px; border-radius: 100px;
+    border: 1px solid var(--line);
+  }
+  
+  /* Override sticky positions in nav since we have own sticky */
+  .site-nav { position: relative !important; top: 0 !important; }
+  .prod-toc { top: 80px !important; }
+</style>
+</head>
+<body>
+
+<div class="page-tabs" id="page-tabs">
+  <div class="pt-title">
+    Oftavision · Hi-fi
+    <span class="url-pill" id="current-url">/afectiuni</span>
+  </div>
+  <div class="pt-group" id="page-group">
+    <!-- buttons injected -->
+  </div>
+</div>
+
+<div id="page-stage"></div>
+
+<!-- Content + render scripts -->
+<script src="illustrations.js"></script>
+<script src="content/page1-hub.js"></script>
+<script src="content/page2-cornee.js"></script>
+<script src="content/page3-keratoconus.js"></script>
+<script src="content/page4-5-fuchs-edem.js"></script>
+<script src="content/page6-7-keratita-herpes.js"></script>
+<script src="content/page8-9-cicatrici-distrofii.js"></script>
+<script src="renderer.js"></script>
+
+<script>
+(function() {
+  const PAGES = [
+    {key: "hub", label: "Hub", group: "Index"},
+    {key: "cornee", label: "Cornee", group: "Categorie"},
+    {key: "keratoconus", label: "Keratoconus", group: "Afecțiune"},
+    {key: "distrofia-fuchs", label: "Distrofia Fuchs", group: "Afecțiune"},
+    {key: "edem-cornean", label: "Edem cornean", group: "Afecțiune"},
+    {key: "keratita", label: "Keratită", group: "Afecțiune"},
+    {key: "herpes-ocular", label: "Herpes ocular", group: "Afecțiune"},
+    {key: "cicatrici", label: "Cicatrici & neovasc.", group: "Afecțiune"},
+    {key: "distrofii", label: "Distrofii ereditare", group: "Afecțiune"},
+  ];
+
+  const stage = document.getElementById("page-stage");
+  const tabsGroup = document.getElementById("page-group");
+  const urlPill = document.getElementById("current-url");
+
+  // Render all tabs
+  PAGES.forEach(p => {
+    const b = document.createElement("button");
+    b.dataset.page = p.key;
+    b.textContent = p.label;
+    b.title = p.group + " · " + p.label;
+    tabsGroup.appendChild(b);
+    b.addEventListener("click", () => goTo(p.key));
+  });
+
+  function goTo(key) {
+    const data = window.OV_PAGES[key];
+    const renderer = window.OV_RENDER[key];
+    if (!data || !renderer) {
+      console.warn("Missing page:", key);
+      return;
+    }
+    stage.innerHTML = "";
+    const node = renderer(data);
+    stage.appendChild(node);
+    // tab highlight
+    tabsGroup.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.page === key));
+    // url pill
+    urlPill.textContent = data.url || "/afectiuni";
+    // hash + scroll
+    if (location.hash !== "#" + key) history.replaceState(null, "", "#" + key);
+    window.scrollTo({top: 0, behavior: "instant"});
+  }
+
+  // Cross-page navigation: intercept clicks on [data-go]
+  document.addEventListener("click", e => {
+    const a = e.target.closest("[data-go]");
+    if (!a) return;
+    e.preventDefault();
+    goTo(a.dataset.go);
+  });
+
+  // Initial route — read hash
+  const initial = location.hash.replace("#", "") || "hub";
+  goTo(window.OV_PAGES[initial] ? initial : "hub");
+})();
+</script>
+
+</body>
+</html>

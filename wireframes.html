@@ -1,0 +1,1154 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Oftavision — Pagini Afecțiuni · Draft design</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Chrome -->
+<div class="chrome">
+  <div class="chrome-title">
+    Oftavision · Pagini afecțiuni
+    <small>Draft design · 3 pagini × 3 variante</small>
+  </div>
+
+  <div class="switcher" id="page-switcher">
+    <span class="switcher-label">Pagina</span>
+    <button data-page="hub" class="active">Hub</button>
+    <button data-page="category">Categorie · Cornee</button>
+    <button data-page="condition">Afecțiune · Keratoconus</button>
+  </div>
+
+  <div class="switcher" id="variant-switcher">
+    <span class="switcher-label">Variantă</span>
+    <button data-variant="1" class="active">V1</button>
+    <button data-variant="2">V2</button>
+    <button data-variant="3">V3</button>
+  </div>
+</div>
+
+<div class="stage">
+
+<!-- Reusable nav -->
+<template id="tpl-nav">
+  <div class="site-nav">
+    <div class="container nav-row">
+      <div class="logo">Oftavision<span class="dot">.</span></div>
+      <div class="nav-links">
+        <a>Servicii</a>
+        <a class="active">Afecțiuni</a>
+        <a>Echipa</a>
+        <a>Clinici</a>
+        <a>Contact</a>
+      </div>
+      <a class="btn sm">Programează-te</a>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-footer">
+  <div class="footer">
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <div class="logo">Oftavision<span class="dot">.</span></div>
+          <div class="foot-tag">Centru de excelență în oftalmologie<br>și chirurgia corneei</div>
+          <div class="foot-tag" style="margin-top:14px;">București · Călărași · Urziceni · Caracal</div>
+        </div>
+        <div class="foot-col">
+          <h5>Afecțiuni</h5>
+          <ul><li>Cornee</li><li>Cristalin</li><li>Retină</li><li>Glaucom</li><li>Vicii de refracție</li></ul>
+        </div>
+        <div class="foot-col">
+          <h5>Servicii</h5>
+          <ul><li>Consultații</li><li>Transplant de cornee</li><li>Crosslinking</li><li>Chirurgia cataractei</li></ul>
+        </div>
+        <div class="foot-col">
+          <h5>Contact</h5>
+          <ul><li>021 · xxx · xxx</li><li>contact@oftavision.ro</li><li>Programare online</li></ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Oftavision by Oftalmologica</span>
+        <span>Politica de confidențialitate · Termeni</span>
+      </div>
+    </div>
+  </div>
+</template>
+
+<!-- ============================================================ -->
+<!-- PAGE 1 — HUB                                                 -->
+<!-- ============================================================ -->
+<section class="page" data-page="hub">
+
+  <!-- HUB V1 -->
+  <div class="variant" data-variant="1">
+    <div class="variant-banner">
+      <div class="vb-inner">
+        <div class="vtag">V1 · Directory / grid</div>
+        <h2>Hero + 8 categorii în grilă</h2>
+        <p>Layout clasic de tip index, ușor de scanat. Bun pentru SEO și pacienți care știu ce caută.</p>
+      </div>
+      <div class="url-tag">/afectiuni</div>
+    </div>
+
+    <div class="inject-nav"></div>
+
+    <div class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Centru de excelență în oftalmologie și chirurgia corneei</div>
+          <h1>Afecțiuni oculare <br>tratate la Oftavision.<br><span class="accent">Ghidul complet al pacientului.</span></h1>
+          <p class="lede">Peste 25 de afecțiuni oculare grupate pe opt categorii anatomice, sub coordonarea medicală a Dr. Alina Gheorghe.</p>
+          <div class="cta-row">
+            <a class="btn">Programează-te</a>
+            <a class="btn ghost">Vezi ghidul ↓</a>
+          </div>
+          <div class="logo-strip">
+            <span class="credential">FEBO</span>
+            <span class="credential">HARVARD MS</span>
+            <span class="credential">SAN RAFFAELE</span>
+          </div>
+        </div>
+        <div class="hero-img"><span class="ph-label">foto · Dr. Alina Gheorghe / echipa</span></div>
+      </div>
+    </div>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="stat-row g4">
+          <div class="stat"><div class="n">25+</div><div class="l">Afecțiuni tratate</div></div>
+          <div class="stat"><div class="n">8</div><div class="l">Categorii anatomice</div></div>
+          <div class="stat"><div class="n">4</div><div class="l">Clinici în România</div></div>
+          <div class="stat"><div class="n">15+</div><div class="l">Ani de experiență</div></div>
+        </div>
+
+        <div class="kicker">Categorii</div>
+        <h2 class="section-h">Afecțiunile, organizate după <span class="accent">anatomia ochiului</span></h2>
+        <p class="section-lede">Fiecare structură are propria patologie, propriile investigații și propriile opțiuni de tratament. Alege categoria care te interesează.</p>
+
+        <div class="grid g4" id="hub-v1-cats"></div>
+      </div>
+    </section>
+
+    <section class="page-section alt">
+      <div class="container">
+        <div class="story-grid">
+          <div class="story-text">
+            <h3 class="block-h">De ce un diagnostic precis este esențial</h3>
+            <p>Multe afecțiuni oculare au simptome aparent similare. Vederea neclară, durerea oculară, senzația de corp străin pot avea cauze radical diferite, iar tratamentele la fel.</p>
+            <p>Un keratoconus diagnosticat la 20 de ani prin tomografie MS-39 poate fi stabilizat prin crosslinking și să nu necesite niciodată un transplant. Același keratoconus, nediagnosticat zece ani, ajunge la intervenții chirurgicale complexe.</p>
+            <div class="callout mt-16"><b>Principiul nostru:</b> un tratament corect începe întotdeauna cu o imagine corectă.</div>
+          </div>
+          <div class="story-img"><span class="ph-label">foto · aparat MS-39 / OCT</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="kicker">Întrebări frecvente</div>
+        <h2 class="section-h">Ce întreabă pacienții <span class="accent">înainte de prima consultație</span></h2>
+        <div id="hub-v1-faq" class="mt-24"></div>
+      </div>
+    </section>
+
+    <div class="inject-footer"></div>
+  </div>
+
+  <!-- HUB V2 -->
+  <div class="variant" data-variant="2">
+    <div class="variant-banner">
+      <div class="vb-inner">
+        <div class="vtag">V2 · Hartă anatomică</div>
+        <h2>Ochiul devine navigație</h2>
+        <p>Utilizatorul dă click pe o regiune anatomică (cornee, cristalin, retină…) pentru a intra în categorie. Mai vizual, didactic.</p>
+      </div>
+      <div class="url-tag">/afectiuni</div>
+    </div>
+
+    <div class="inject-nav"></div>
+
+    <div class="hero" style="padding-bottom: 40px;">
+      <div class="container">
+        <div class="eyebrow">Ghidul complet al pacientului · 25+ afecțiuni</div>
+        <h1 style="max-width: 900px;">Găsește-ți afecțiunea<br><span class="accent">pe harta ochiului.</span></h1>
+        <p class="lede">Click pe orice regiune — îți deschidem afecțiunile și investigațiile specifice acelui strat.</p>
+      </div>
+    </div>
+
+    <section class="page-section" style="padding-top: 0;">
+      <div class="container">
+        <div class="eye-map">
+          <div class="eye-circle">
+            <div class="eye-dot" style="top: 50%; left: 18%;"></div>
+            <div class="eye-label" style="top: 35%; left: 18%;">Cornee · 7</div>
+
+            <div class="eye-dot" style="top: 50%; left: 35%;"></div>
+            <div class="eye-label" style="top: 66%; left: 35%;">Cristalin · 2</div>
+
+            <div class="eye-dot" style="top: 50%; left: 70%;"></div>
+            <div class="eye-label" style="top: 66%; left: 74%;">Retină · 5</div>
+
+            <div class="eye-dot" style="top: 30%; left: 50%;"></div>
+            <div class="eye-label" style="top: 18%; left: 50%;">Vicii de refracție · 4</div>
+
+            <div class="eye-dot" style="top: 70%; left: 55%;"></div>
+            <div class="eye-label" style="top: 84%; left: 55%;">Glaucom · 1</div>
+
+            <div class="eye-dot" style="top: 22%; left: 30%;"></div>
+            <div class="eye-label" style="top: 10%; left: 24%;">Suprafață · 2</div>
+
+            <div class="eye-dot" style="top: 15%; left: 68%;"></div>
+            <div class="eye-label" style="top: 5%; left: 72%;">Pleoape · 3</div>
+
+            <div class="eye-dot" style="top: 82%; left: 40%;"></div>
+            <div class="eye-label" style="top: 94%; left: 40%;">Oftalmopediatrie · 4</div>
+          </div>
+        </div>
+
+        <div class="divider mt-32"><hr><span>— sau răsfoiește alfabetic —</span><hr></div>
+        <div class="az-index" id="hub-v2-az"></div>
+
+        <div class="grid g2 mt-24">
+          <div class="card">
+            <div class="card-eyebrow">Cele mai frecvente</div>
+            <div class="card-title">Cataractă · Ochi uscat · Miopie</div>
+            <p class="card-body">Patologiile care aduc cei mai mulți pacienți la cabinet. Cataracta, cea mai frecventă cauză de scădere a vederii după 50 de ani.</p>
+            <span class="card-arrow">Vezi toate</span>
+          </div>
+          <div class="card">
+            <div class="card-eyebrow">Chirurgie specializată</div>
+            <div class="card-title">Keratoconus · Distrofia Fuchs · DMLV</div>
+            <p class="card-body">Afecțiunile care cer expertiză dedicată — tehnici moderne lamelare, crosslinking, injecții intravitreene.</p>
+            <span class="card-arrow">Vezi toate</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section alt">
+      <div class="container">
+        <div class="doc-card">
+          <div class="doc-img"><span class="ph-label" style="font-family:var(--font-mono);font-size:11px;color:var(--ink-3);background:rgba(255,255,255,0.9);padding:5px 10px;border-radius:100px;">portret</span></div>
+          <div>
+            <div class="kicker">Coordonare medicală</div>
+            <div class="doc-name">Dr. Alina Gheorghe</div>
+            <div class="doc-role">Medic primar oftalmolog · Doctorat chirurgia corneei</div>
+            <p class="doc-bio">Formare postuniversitară la Harvard Medical School, stagii la Ospedale San Raffaele din Milano, certificare europeană FEBO. Coordonează cele patru clinici Oftavision.</p>
+            <div class="creds">
+              <span class="chip">FEBO</span>
+              <span class="chip">Harvard MS</span>
+              <span class="chip">San Raffaele Milano</span>
+              <span class="chip">Doctorat · cornee</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="inject-footer"></div>
+  </div>
+
+  <!-- HUB V3 -->
+  <div class="variant" data-variant="3">
+    <div class="variant-banner">
+      <div class="vb-inner">
+        <div class="vtag">V3 · Simptom-first</div>
+        <h2>Pornește de la „ce te deranjează"</h2>
+        <p>Intrarea e prin simptom, nu prin diagnostic. Mai empatic, surfacează afecțiuni mai puțin cunoscute.</p>
+      </div>
+      <div class="url-tag">/afectiuni</div>
+    </div>
+
+    <div class="inject-nav"></div>
+
+    <div class="hero">
+      <div class="container" style="text-align:center;">
+        <div class="eyebrow">Ghidul complet al pacientului · 2026</div>
+        <h1 style="max-width: 900px; margin: 12px auto; font-size: 52px;">Vederea e un sistem complex.<br><span class="accent">Hai să-ți arătăm unde să cauți.</span></h1>
+        <p class="lede" style="margin: 16px auto 24px;">Spune-ne ce observi. Noi îți arătăm afecțiunile posibile, investigațiile necesare și pașii următori.</p>
+        <div class="cta-row" style="justify-content: center;">
+          <a class="btn">Programează o consultație</a>
+          <a class="btn ghost">Vezi video ▸</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="divider"><span>— ce te deranjează? —</span><hr></div>
+        <h2 class="section-h center" style="text-align:center;">Ce observi?</h2>
+        <p class="section-lede" style="text-align:center; margin: 0 auto 36px;">Selectează simptomul — îți arătăm afecțiunile posibile și unde să începi.</p>
+
+        <div class="grid g3" id="hub-v3-symptoms"></div>
+
+        <div class="cta-band mt-48">
+          <h3>O consultație durează 45 de minute.</h3>
+          <p>Poate schimba 50 de ani de vedere. Nu amâna.</p>
+          <a class="btn on-dark">Programează-te acum →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section alt">
+      <div class="container">
+        <div class="kicker">… sau răsfoiește pe categorii</div>
+        <h2 class="section-h">8 categorii anatomice, <span class="accent">25+ afecțiuni</span></h2>
+        <div class="grid g2 mt-24" id="hub-v3-cats"></div>
+      </div>
+    </section>
+
+    <div class="inject-footer"></div>
+  </div>
+
+</section>
+
+
+<!-- ============================================================ -->
+<!-- PAGE 2 — CATEGORIE (Cornee)                                  -->
+<!-- ============================================================ -->
+<section class="page" data-page="category">
+
+  <!-- CAT V1 -->
+  <div class="variant" data-variant="1">
+    <div class="variant-banner">
+      <div class="vb-inner">
+        <div class="vtag">V1 · Long-read cu TOC</div>
+        <h2>Hero + TOC lateral sticky + conținut liniar</h2>
+        <p>Standard de categorie. TOC-ul stânga rămâne sticky pe scroll; parcurge anatomie → afecțiuni → investigații → tehnici → FAQ.</p>
+      </div>
+      <div class="url-tag">/afectiuni/cornee</div>
+    </div>
+
+    <div class="inject-nav"></div>
+    <div class="container"><div class="crumbs"><a>Acasă</a><span class="sep">/</span><a>Afecțiuni</a><span class="sep">/</span><b>Cornee</b></div></div>
+
+    <div class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Afecțiunile corneei</div>
+          <h1>Corneea — <br><span class="accent">prima lentilă a ochiului.</span></h1>
+          <p class="lede">Jumătate de milimetru grosime, responsabilă pentru ⅔ din puterea de focalizare a ochiului. 7 afecțiuni, 4 tehnici de transplant, o singură echipă.</p>
+          <div class="row">
+            <span class="chip">7 afecțiuni</span>
+            <span class="chip outline">MS-39</span>
+            <span class="chip outline">DMEK · DSAEK · DALK</span>
+            <span class="chip outline">Crosslinking</span>
+          </div>
+          <div class="cta-row mt-24">
+            <a class="btn">Programează-te</a>
+            <a class="btn ghost">Sari la afecțiuni ↓</a>
+          </div>
+        </div>
+        <div class="hero-img"><span class="ph-label">ilustrație · cornee în secțiune</span></div>
+      </div>
+    </div>
+
+    <section class="page-section">
+      <div class="container cond-grid-sidebar">
+        <aside>
+          <div class="toc">
+            <div class="toc-title">Pe pagină</div>
+            <ul>
+              <li class="current">Anatomia corneei</li>
+              <li>Afecțiuni tratate (7)</li>
+              <li>Investigații</li>
+              <li>Transplant de cornee</li>
+              <li>Crosslinking</li>
+              <li>Întrebări frecvente</li>
+            </ul>
+          </div>
+          <div class="toc mt-16" style="position: static;">
+            <div class="toc-title">Alte categorii</div>
+            <ul>
+              <li>Cristalin</li>
+              <li>Vicii de refracție</li>
+              <li>Retină & vitros</li>
+              <li>Glaucom</li>
+              <li>Suprafață oculară</li>
+              <li>Pleoape</li>
+              <li>Oftalmopediatrie</li>
+            </ul>
+          </div>
+        </aside>
+
+        <div>
+          <div class="kicker">01 · Anatomie</div>
+          <h2 class="section-h">5 straturi, 5 decizii terapeutice</h2>
+          <p>Corneea este formată din cinci straturi distincte: epiteliu, membrana Bowman, stromă, membrana Descemet și endoteliu. Fiecare cu rolul lui, fiecare cu propria patologie.</p>
+          <div class="ph mt-16" style="min-height: 260px;"><span class="ph-label">diagramă · 5 straturi ale corneei</span></div>
+          <div class="callout mt-16"><b>Regula simplă:</b> stratul afectat → tehnica de transplant corespunzătoare. Endoteliu → DMEK/DSAEK. Stromă → DALK. Toată grosimea → PKP.</div>
+
+          <div class="kicker mt-48">02 · Afecțiuni</div>
+          <h2 class="section-h">7 patologii cu <span class="accent">pagină dedicată</span></h2>
+          <div class="grid g2 mt-16" id="cat-v1-conditions"></div>
+
+          <div class="kicker mt-48">03 · Investigații</div>
+          <h2 class="section-h">Cum confirmăm diagnosticul</h2>
+          <div class="grid g2 mt-16">
+            <div class="card"><div class="card-eyebrow">Investigație</div><div class="card-title">Tomografie MS-39</div><p class="card-body">Analizează corneea pe toată grosimea. Investigația de referință pentru keratoconus.</p></div>
+            <div class="card"><div class="card-eyebrow">Investigație</div><div class="card-title">Microscopie speculară</div><p class="card-body">Măsoară densitatea celulelor endoteliale — esențială în distrofia Fuchs.</p></div>
+            <div class="card"><div class="card-eyebrow">Investigație</div><div class="card-title">Pachimetrie</div><p class="card-body">Grosimea corneană, parametru-cheie pentru crosslinking și TIO corect.</p></div>
+            <div class="card"><div class="card-eyebrow">Investigație</div><div class="card-title">OCT segment anterior</div><p class="card-body">Analiza în secțiune a corneei, inclusiv pentru cicatrici.</p></div>
+          </div>
+
+          <div class="kicker mt-48">04 · Transplant</div>
+          <h2 class="section-h">Tehnici moderne de transplant cornean</h2>
+          <div class="table-wrap mt-16">
+            <table class="wf-table">
+              <thead><tr><th>Tehnica</th><th>Strat transplantat</th><th>Indicație tipică</th><th>Avantaj</th></tr></thead>
+              <tbody>
+                <tr><td><b>DMEK</b></td><td>Endoteliu + Descemet</td><td>Distrofia Fuchs, edem post-op</td><td>Recuperare vizuală foarte rapidă</td></tr>
+                <tr><td><b>DSAEK</b></td><td>Endoteliu + stromă post.</td><td>Disfuncții endoteliale complexe</td><td>Tehnică accesibilă, rezultate stabile</td></tr>
+                <tr><td><b>DALK</b></td><td>Stromă anterioară/mijlocie</td><td>Keratoconus avansat, cicatrici</td><td>Păstrează endoteliul propriu</td></tr>
+                <tr><td><b>PKP</b></td><td>Toate straturile</td><td>Afectare globală, perforații</td><td>Singura opțiune în cazuri extreme</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="kicker mt-48">05 · Video</div>
+          <h2 class="section-h">Patologia corneei, explicată de Dr. Alina Gheorghe</h2>
+          <div class="ph mt-16" style="min-height: 300px; background: #0f172a; border-radius: var(--r-lg);"><span class="ph-label">▶ YouTube embed · 8 min</span></div>
+
+          <div class="kicker mt-48">06 · FAQ</div>
+          <h2 class="section-h">Întrebări frecvente</h2>
+          <div id="cat-v1-faq" class="mt-16"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="inject-footer"></div>
+  </div>
+
+  <!-- CAT V2 -->
+  <div class="variant" data-variant="2">
+    <div class="variant-banner">
+      <div class="vb-inner">
+        <div class="vtag">V2 · Condition-first</div>
+        <h2>Hero scurt, cele 7 afecțiuni domină pagina</h2>
+        <p>Pagina lucrează să trimită pacientul rapid la afecțiunea lui. Anatomia & contextul sunt compactate în tab-uri.</p>
+      </div>
+      <div class="url-tag">/afectiuni/cornee</div>
+    </div>
+
+    <div class="inject-nav"></div>
+    <div class="container"><div class="crumbs"><a>Acasă</a><span class="sep">/</span><a>Afecțiuni</a><span class="sep">/</span><b>Cornee</b></div></div>
+
+    <div class="hero">
+      <div class="container">
+        <div class="eyebrow">Cornee · 7 afecțiuni</div>
+        <h1 style="max-width: 900px;">Prima lentilă a ochiului.<br><span class="accent">7 afecțiuni · 4 tehnici de transplant.</span></h1>
+        <div class="row mt-16">
+          <span class="chip">Keratoconus</span>
+          <span class="chip">Distrofia Fuchs</span>
+          <span class="chip">Edem cornean</span>
+          <span class="chip">Keratite</span>
+          <span class="chip">Herpes ocular</span>
+          <span class="chip">Cicatrici & neovasc.</span>
+          <span class="chip">Distrofii ereditare</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="kicker">Alege afecțiunea</div>
+        <h2 class="section-h">7 patologii, 7 pagini dedicate</h2>
+        <div class="grid g2 mt-24" id="cat-v2-conditions"></div>
+      </div>
+    </section>
+
+    <section class="page-section alt">
+      <div class="container">
+        <div class="kicker">Context medical</div>
+        <h2 class="section-h">Ce trebuie să știi <span class="accent">despre cornee</span></h2>
+        <div class="tabs mt-24">
+          <div class="tab active">Anatomie</div>
+          <div class="tab">Investigații</div>
+          <div class="tab">Tehnici chirurgicale</div>
+          <div class="tab">Crosslinking</div>
+        </div>
+        <div class="grid g2" style="align-items: center;">
+          <div>
+            <h3 class="block-h">5 straturi, 5 decizii terapeutice</h3>
+            <p>Corneea nu e un țesut uniform. Fiecare strat are rolul lui, iar tratamentul se alege în funcție de cine este afectat.</p>
+            <div class="callout mt-16"><b>"Stratul afectat → tehnica corespunzătoare."</b> Regula care a transformat chirurgia corneei în ultimii 15 ani.</div>
+          </div>
+          <div class="ph" style="min-height: 260px;"><span class="ph-label">cornee · secțiune, 5 straturi</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="doc-card">
+          <div class="doc-img"><span class="mono" style="background:rgba(255,255,255,0.9);padding:5px 10px;border-radius:100px;">Dr. Alina Gheorghe</span></div>
+          <div>
+            <div class="kicker">Echipa medicală</div>
+            <h3 class="block-h" style="color: var(--ink); font-size: 28px;">Corneea este zona noastră de <span class="blue">expertiză centrală.</span></h3>
+            <p class="doc-bio">Doctorat în chirurgia corneei, peste 15 ani de experiență în DMEK, DSAEK, DALK, crosslinking și adaptare de lentile sclerale.</p>
+            <a class="btn ghost sm">Vezi toată echipa →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section alt">
+      <div class="container">
+        <div class="kicker">FAQ</div>
+        <h2 class="section-h">Întrebări frecvente</h2>
+        <div id="cat-v2-faq" class="mt-24"></div>
+      </div>
+    </section>
+
+    <div class="inject-footer"></div>
+  </div>
+
+  <!-- CAT V3 -->
+  <div class="variant" data-variant="3">
+    <div class="variant-banner">
+      <div class="vb-inner">
+        <div class="vtag">V3 · Editorial split</div>
+        <h2>Magazine-style, două coloane</h2>
+        <p>Fiecare secțiune e un „spread" două coloane — anatomie vs. afecțiuni, investigație vs. ce dezvăluie.</p>
+      </div>
+      <div class="url-tag">/afectiuni/cornee</div>
+    </div>
+
+    <div class="inject-nav"></div>
+    <div class="container"><div class="crumbs"><a>Acasă</a><span class="sep">/</span><a>Afecțiuni</a><span class="sep">/</span><b>Cornee</b></div></div>
+
+    <section class="page-section" style="padding-top: 32px;">
+      <div class="container cond-grid-editorial">
+        <div>
+          <div class="kicker">Batch 01 · Cornee</div>
+          <h1 style="font-size: 68px; line-height: 0.95; color: var(--ink); font-weight: 800; margin: 12px 0 0; letter-spacing: -0.02em;">Jumătate de milimetru.</h1>
+        </div>
+        <div style="align-self: end;">
+          <p style="font-size: 18px; color: var(--ink-2); line-height: 1.6; margin: 0 0 20px;">Atât măsoară <b>prima lentilă a ochiului</b>. Responsabilă pentru ⅔ din puterea de focalizare — și pentru protecția întregului sistem vizual.</p>
+          <div class="cta-row">
+            <a class="btn">Programează-te</a>
+            <a class="btn ghost">Sari la afecțiuni ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section alt">
+      <div class="container cond-grid-editorial" style="align-items: start;">
+        <div>
+          <div class="kicker">01 · Anatomie</div>
+          <h2 class="section-h">5 straturi, <span class="accent">5 decizii.</span></h2>
+          <div class="ph mt-24" style="min-height: 360px;"><span class="ph-label">ilustrație verticală · cornee</span></div>
+        </div>
+        <div style="padding-top: 60px;">
+          <div class="kicker">Logica terapeutică</div>
+          <h3 class="block-h" style="color: var(--ink);">Stratul afectat → tehnica corespunzătoare.</h3>
+          <div class="step-list mt-16">
+            <div class="step"><div class="step-num">1</div><div class="step-body"><h4>Endoteliu bolnav</h4><p>DMEK, DSAEK — se înlocuiește doar stratul afectat.</p></div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-body"><h4>Stromă afectată</h4><p>DALK — se păstrează endoteliul propriu al pacientului.</p></div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-body"><h4>Toată grosimea</h4><p>Keratoplastie penetrantă (PKP).</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="divider"><hr><span>02 · Afecțiuni</span><hr></div>
+        <div id="cat-v3-conditions"></div>
+      </div>
+    </section>
+
+    <section class="page-section alt">
+      <div class="container cond-grid-editorial">
+        <div>
+          <div class="kicker">03 · Investigații</div>
+          <h2 class="section-h">"Un tratament corect începe cu <span class="accent">o imagine corectă."</span></h2>
+          <p class="section-lede">Patologia corneei se dezvăluie prin imagistică precisă. Iată echipamentul pe care-l folosim zilnic.</p>
+        </div>
+        <div>
+          <div class="sym-list">
+            <div class="sym-item"><div class="sym-ico">T</div><div class="sym-body"><h5>Tomografia MS-39</h5><p>Analizează corneea integral — față anterioară și posterioară.</p></div></div>
+            <div class="sym-item"><div class="sym-ico">M</div><div class="sym-body"><h5>Microscopia speculară</h5><p>Densitatea celulelor endoteliale, pompa corneei.</p></div></div>
+            <div class="sym-item"><div class="sym-ico">P</div><div class="sym-body"><h5>Pachimetria</h5><p>Grosimea corneei — contează pentru crosslinking și TIO.</p></div></div>
+            <div class="sym-item"><div class="sym-ico">O</div><div class="sym-body"><h5>OCT segment anterior</h5><p>Analiza în secțiune, utilă pentru cicatrici.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="kicker">FAQ</div>
+        <h2 class="section-h">Întrebări frecvente</h2>
+        <div id="cat-v3-faq" class="mt-24"></div>
+      </div>
+    </section>
+
+    <div class="inject-footer"></div>
+  </div>
+
+</section>
+
+
+<!-- ============================================================ -->
+<!-- PAGE 3 — AFECȚIUNE (Keratoconus)                             -->
+<!-- ============================================================ -->
+<section class="page" data-page="condition">
+
+  <!-- COND V1 -->
+  <div class="variant" data-variant="1">
+    <div class="variant-banner">
+      <div class="vb-inner">
+        <div class="vtag">V1 · Patient journey</div>
+        <h2>Narativ liniar: Ce este → Simptome → Diagnostic → Tratament → FAQ</h2>
+        <p>Structura documentului medical, cu card sticky de programare pe dreapta. Reasigurant, lung, complet.</p>
+      </div>
+      <div class="url-tag">/afectiuni/cornee/keratoconus</div>
+    </div>
+
+    <div class="inject-nav"></div>
+    <div class="container"><div class="crumbs"><a>Acasă</a><span class="sep">/</span><a>Afecțiuni</a><span class="sep">/</span><a>Cornee</a><span class="sep">/</span><b>Keratoconus</b></div></div>
+
+    <div class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Afecțiuni · Cornee</div>
+          <h1>Keratoconus.</h1>
+          <p class="lede" style="font-size: 17px;">Boala progresivă a corneei care, diagnosticată la timp, nu mai înseamnă astăzi transplant.</p>
+          <div class="row">
+            <span class="chip">Debut: 15–25 ani</span>
+            <span class="chip outline">Ereditar în ~10% din cazuri</span>
+            <span class="chip outline">Crosslinking oprește 90%+</span>
+          </div>
+        </div>
+        <div class="hero-img"><span class="ph-label">cornee normală vs. con</span></div>
+      </div>
+    </div>
+
+    <section class="page-section">
+      <div class="container cond-grid-right">
+        <div>
+          <div class="kicker">01 · Ce este</div>
+          <h2 class="section-h">Ce este keratoconusul</h2>
+          <p>Afecțiune progresivă a corneei caracterizată prin subțierea și deformarea treptată sub forma unui con. În condiții normale, corneea are o formă sferică regulată; în keratoconus se bombează neregulat în zona centrală sau paracentrală.</p>
+          <p>Apare cel mai frecvent la adolescenți și tineri (15–25 ani), este de obicei bilaterală și evoluează în primii 10–20 de ani. După 35–40 de ani, majoritatea cazurilor tind să se stabilizeze.</p>
+
+          <h3 class="block-h mt-24">Cauze și factori de risc</h3>
+          <div class="grid g2 mt-8">
+            <div class="card"><div class="card-title" style="font-size: 16px;">Ereditate</div><p class="card-body">~10% din cazuri au o rudă apropiată cu aceeași afecțiune.</p></div>
+            <div class="card"><div class="card-title" style="font-size: 16px;">Frecarea cronică a ochilor</div><p class="card-body">Factor de risc major și modificabil, adesea pe fond alergic.</p></div>
+            <div class="card"><div class="card-title" style="font-size: 16px;">Expunere UV</div><p class="card-body">Fără protecție, accelerează evoluția.</p></div>
+            <div class="card"><div class="card-title" style="font-size: 16px;">Lentile de contact purtate incorect</div><p class="card-body">Contribuie la progresie la pacienții predispuși.</p></div>
+          </div>
+
+          <div class="kicker mt-48">02 · Simptome</div>
+          <h2 class="section-h">Ce observă pacientul</h2>
+          <div class="sym-list">
+            <div class="sym-item"><div class="sym-ico">◐</div><div class="sym-body"><h5>Dioptrii care se schimbă des</h5><p>Astigmatism în creștere vizibilă între prescripții succesive.</p></div></div>
+            <div class="sym-item"><div class="sym-ico">✦</div><div class="sym-body"><h5>Halouri & "stele" în jurul luminilor</h5><p>Mai ales seara — condusul devine dificil.</p></div></div>
+            <div class="sym-item"><div class="sym-ico">☀</div><div class="sym-body"><h5>Fotofobie</h5><p>Sensibilitate crescută la lumină puternică.</p></div></div>
+            <div class="sym-item"><div class="sym-ico">⇂⇂</div><div class="sym-body"><h5>Diplopie monoculară</h5><p>Vedere dublă / triplă cu un singur ochi — semn specific.</p></div></div>
+          </div>
+          <div class="callout mt-16"><b>Semn de alarmă:</b> adolescent cu dioptrii în schimbare rapidă și istoric familial → tomografie corneană, nu doar un control simplu.</div>
+
+          <div class="kicker mt-48">03 · Diagnostic</div>
+          <h2 class="section-h">Cum confirmăm <span class="accent">în 45–60 min</span></h2>
+          <div class="step-list">
+            <div class="step"><div class="step-num">1</div><div class="step-body"><h4>Acuitate vizuală · refracție · keratometrie</h4><p>Prima treaptă a consultației.</p></div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-body"><h4>Examen biomicroscopic</h4><p>Semnul Munson, liniile Vogt, inelul Fleischer.</p></div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-body"><h4>Tomografie MS-39</h4><p>Investigația de referință — Kmax, BAD-D, grosime minimă.</p></div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-body"><h4>OCT + microscopie speculară</h4><p>Pentru planificare pre-chirurgicală, când e cazul.</p></div></div>
+          </div>
+
+          <div class="kicker mt-48">04 · Tratament</div>
+          <h2 class="section-h">De la monitorizare la transplant</h2>
+          <div class="grid g2 mt-16">
+            <div class="card"><span class="chip" style="align-self: flex-start;">Stadiu stabil</span><div class="card-title">Monitorizare</div><p class="card-body">Tomografie comparativă la 6–12 luni.</p></div>
+            <div class="card"><span class="chip" style="align-self: flex-start;">Incipient–moderat</span><div class="card-title">Ochelari · lentile RGP</div><p class="card-body">Tratament optic de primă linie.</p></div>
+            <div class="card"><span class="chip" style="align-self: flex-start;">Moderat–avansat</span><div class="card-title">Lentile sclerale</div><p class="card-body">Alternativă reală la transplant pentru mulți pacienți.</p></div>
+            <div class="card" style="border-color: var(--accent); border-width: 2px;"><span class="chip dark" style="align-self: flex-start;">Progresie documentată</span><div class="card-title">Crosslinking</div><p class="card-body">Oprește evoluția în 90%+ când e aplicat la timp.</p></div>
+            <div class="card"><span class="chip" style="align-self: flex-start;">Avansat</span><div class="card-title">DALK</div><p class="card-body">Transplant lamelar care păstrează endoteliul.</p></div>
+            <div class="card"><span class="chip" style="align-self: flex-start;">Cicatrice profundă</span><div class="card-title">Keratoplastie penetrantă</div><p class="card-body">Transplant complet, când DALK nu mai e posibil.</p></div>
+          </div>
+
+          <div class="kicker mt-48">05 · Echipa</div>
+          <h2 class="section-h">Coordonare medicală</h2>
+          <div class="doc-card">
+            <div class="doc-img"><span class="mono" style="background:rgba(255,255,255,0.9);padding:5px 10px;border-radius:100px;">Dr. Alina Gheorghe</span></div>
+            <div>
+              <div class="doc-name">Dr. Alina Gheorghe</div>
+              <div class="doc-role">FEBO · Harvard MS · Doctorat chirurgia corneei</div>
+              <p class="doc-bio">Pentru această afecțiune, Dr. Alina Gheorghe stabilește diagnosticul, alege tratamentul potrivit și, când e cazul, efectuează intervenția chirurgicală.</p>
+              <div class="creds">
+                <span class="chip">FEBO</span>
+                <span class="chip">Harvard MS</span>
+                <span class="chip">San Raffaele</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="kicker mt-48">06 · FAQ</div>
+          <h2 class="section-h">Întrebări frecvente</h2>
+          <div id="cond-v1-faq" class="mt-16"></div>
+        </div>
+
+        <aside>
+          <div class="sticky-card">
+            <div class="kicker">Consultație keratoconus</div>
+            <h4>45–60 min · MS-39 inclusă</h4>
+            <div class="meta">Consultație specialistă + tomografie comparativă pentru documentarea progresiei.</div>
+            <div class="clinics">București<br>Călărași<br>Urziceni<br>Caracal</div>
+            <a class="btn wide">Programează-te</a>
+            <a class="btn ghost wide mt-8">☎ 021 · xxx · xxx</a>
+            <div class="divider" style="margin: 16px 0 8px;"><hr></div>
+            <div class="toc-title" style="font-size: 10px; font-weight: 700; color: var(--ink-3); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px;">Pe pagină</div>
+            <ul style="list-style: none; padding: 0; margin: 0; font-size: 12px; font-weight: 600; color: var(--ink-2);">
+              <li class="current" style="padding: 6px 0 6px 12px; position: relative; color: var(--accent);"><span style="position: absolute; left: 0; top: 10px; width: 3px; height: 12px; background: var(--accent); border-radius: 2px;"></span>Ce este</li>
+              <li style="padding: 6px 0;">Simptome</li>
+              <li style="padding: 6px 0;">Diagnostic</li>
+              <li style="padding: 6px 0;">Tratament</li>
+              <li style="padding: 6px 0;">Echipa</li>
+              <li style="padding: 6px 0;">FAQ</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page-section alt">
+      <div class="container">
+        <div class="related-head">
+          <h3>Afecțiuni corneene înrudite</h3>
+          <a class="btn ghost sm">Toate afecțiunile →</a>
+        </div>
+        <div class="grid g3">
+          <div class="card"><div class="card-eyebrow">Cornee</div><div class="card-title">Distrofia Fuchs</div><p class="card-body">Endoteliu · transplant DMEK.</p><span class="card-arrow">Citește</span></div>
+          <div class="card"><div class="card-eyebrow">Cornee</div><div class="card-title">Edem cornean</div><p class="card-body">Acumulare de lichid · transplant endotelial.</p><span class="card-arrow">Citește</span></div>
+          <div class="card"><div class="card-eyebrow">Cornee</div><div class="card-title">Cicatrici & neovasc.</div><p class="card-body">Lentile sclerale · anti-VEGF.</p><span class="card-arrow">Citește</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="inject-footer"></div>
+  </div>
+
+  <!-- COND V2 -->
+  <div class="variant" data-variant="2">
+    <div class="variant-banner">
+      <div class="vb-inner">
+        <div class="vtag">V2 · Tabbed dashboard</div>
+        <h2>Hero dens + tab-uri: Prezentare · Simptome · Diagnostic · Tratament · Echipa · FAQ</h2>
+        <p>Aceeași informație, chunked. Pagina rămâne scurtă; pacientul sare la ce-l interesează. Bun pentru utilizatori deja diagnosticați.</p>
+      </div>
+      <div class="url-tag">/afectiuni/cornee/keratoconus</div>
+    </div>
+
+    <div class="inject-nav"></div>
+    <div class="container"><div class="crumbs"><a>Acasă</a><span class="sep">/</span><a>Afecțiuni</a><span class="sep">/</span><a>Cornee</a><span class="sep">/</span><b>Keratoconus</b></div></div>
+
+    <div class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Afecțiune corneană · progresivă</div>
+          <h1 style="font-size: 56px;">Keratoconus</h1>
+          <p class="lede">Boala care deformează corneea într-un con. Prinsă la timp, evită transplantul — în 90%+ din cazuri.</p>
+          <div class="stat-row" style="margin-top: 20px; margin-bottom: 0;">
+            <div class="stat"><div class="n">15–25</div><div class="l">ani · debut</div></div>
+            <div class="stat"><div class="n">90%+</div><div class="l">stopat prin crosslinking</div></div>
+            <div class="stat"><div class="n">~10%</div><div class="l">familial</div></div>
+          </div>
+        </div>
+        <div class="hero-img"><span class="ph-label">ilustrație · forma „con" a corneei</span></div>
+      </div>
+    </div>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="tabs">
+          <div class="tab active">Prezentare</div>
+          <div class="tab">Simptome</div>
+          <div class="tab">Diagnostic</div>
+          <div class="tab">Tratament</div>
+          <div class="tab">Echipa</div>
+          <div class="tab">FAQ</div>
+        </div>
+        <div class="mono mb-24">[în implementarea finală se afișează câte un panou; aici sunt vizibile toate pentru revizuire]</div>
+
+        <div class="card" style="padding: 32px;">
+          <div class="kicker">Tab · Prezentare</div>
+          <h3 class="block-h" style="color: var(--ink);">Ce este keratoconusul</h3>
+          <p>Afecțiune progresivă a corneei, caracterizată prin subțiere și deformare conică. Apare cel mai frecvent la tineri, este bilaterală și tinde să se stabilizeze după 35–40 de ani.</p>
+          <div class="grid g2 mt-16">
+            <div><h4 class="mini-h">Factori de risc</h4><p style="font-size:13px; color:var(--ink-3); margin:0;">Genetică · frecarea ochilor · UV · alergii.</p></div>
+            <div><h4 class="mini-h">Evoluție tipică</h4><p style="font-size:13px; color:var(--ink-3); margin:0;">Progresie 10–20 ani · stabilizare după 35–40.</p></div>
+          </div>
+        </div>
+
+        <div class="card mt-16" style="padding: 32px;">
+          <div class="kicker">Tab · Simptome</div>
+          <h3 class="block-h" style="color: var(--ink);">Ce observă pacientul</h3>
+          <div class="grid g2 mt-16">
+            <div class="sym-item" style="border-color: var(--line);"><div class="sym-ico">◐</div><div class="sym-body"><h5>Dioptrii schimbătoare</h5><p>Ochelari care nu mai țin pasul.</p></div></div>
+            <div class="sym-item" style="border-color: var(--line);"><div class="sym-ico">✦</div><div class="sym-body"><h5>Halouri nocturne</h5><p>Dificultate la condus seara.</p></div></div>
+            <div class="sym-item" style="border-color: var(--line);"><div class="sym-ico">☀</div><div class="sym-body"><h5>Fotofobie</h5><p>Sensibilitate la lumină puternică.</p></div></div>
+            <div class="sym-item" style="border-color: var(--line);"><div class="sym-ico">⇂⇂</div><div class="sym-body"><h5>Diplopie monoculară</h5><p>Vedere dublă cu un singur ochi.</p></div></div>
+          </div>
+        </div>
+
+        <div class="card mt-16" style="padding: 32px;">
+          <div class="kicker">Tab · Diagnostic</div>
+          <h3 class="block-h" style="color: var(--ink);">Cum confirmăm · 45–60 min</h3>
+          <div class="row mt-8">
+            <span class="chip outline">Acuitate vizuală</span>
+            <span class="chip outline">Refracție</span>
+            <span class="chip outline">Biomicroscopie</span>
+            <span class="chip">Tomografie MS-39</span>
+            <span class="chip outline">OCT</span>
+            <span class="chip outline">Microscopie speculară</span>
+          </div>
+        </div>
+
+        <div class="card mt-16" style="padding: 32px;">
+          <div class="kicker">Tab · Tratament</div>
+          <h3 class="block-h" style="color: var(--ink);">De la monitorizare la transplant</h3>
+          <div class="table-wrap mt-16">
+            <table class="wf-table">
+              <thead><tr><th>Stadiu</th><th>Tratament</th><th>Ce schimbă</th></tr></thead>
+              <tbody>
+                <tr><td>Stabil</td><td>Monitorizare 6–12 luni</td><td>Prinde progresia la timp</td></tr>
+                <tr><td>Incipient</td><td>Ochelari · lentile RGP</td><td>Corecție optică</td></tr>
+                <tr><td>Moderat</td><td>Lentile sclerale</td><td>Vedere excelentă, fără chirurgie</td></tr>
+                <tr><td><b>Progresiv</b></td><td><b>Crosslinking</b></td><td>Blochează evoluția (90%+)</td></tr>
+                <tr><td>Avansat</td><td>DALK</td><td>Transplant păstrând endoteliul</td></tr>
+                <tr><td>Cicatrice profundă</td><td>PKP</td><td>Transplant complet</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="mt-16">
+          <div class="doc-card">
+            <div class="doc-img"><span class="mono" style="background:rgba(255,255,255,0.9);padding:5px 10px;border-radius:100px;">Dr. Alina Gheorghe</span></div>
+            <div>
+              <div class="kicker">Tab · Echipa</div>
+              <div class="doc-name">Dr. Alina Gheorghe</div>
+              <div class="doc-role">Doctorat chirurgia corneei · Harvard MS · FEBO</div>
+              <p class="doc-bio">Peste 15 ani de experiență în crosslinking, DALK și lentile sclerale. Coordonator medical pentru cele patru clinici Oftavision.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mt-16" style="padding: 32px;">
+          <div class="kicker">Tab · FAQ</div>
+          <h3 class="block-h" style="color: var(--ink);">Întrebări frecvente</h3>
+          <div id="cond-v2-faq" class="mt-16"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section alt">
+      <div class="container">
+        <div class="related-head"><h3>Afecțiuni corneene înrudite</h3></div>
+        <div class="grid g3">
+          <div class="card"><div class="card-eyebrow">Cornee</div><div class="card-title">Distrofia Fuchs</div><p class="card-body">DMEK · distrofia endotelială.</p><span class="card-arrow">Citește</span></div>
+          <div class="card"><div class="card-eyebrow">Cornee</div><div class="card-title">Edem cornean</div><p class="card-body">Transplant endotelial.</p><span class="card-arrow">Citește</span></div>
+          <div class="card"><div class="card-eyebrow">Cornee</div><div class="card-title">Distrofii ereditare</div><p class="card-body">Monitorizare sau transplant.</p><span class="card-arrow">Citește</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="inject-footer"></div>
+  </div>
+
+  <!-- COND V3 -->
+  <div class="variant" data-variant="3">
+    <div class="variant-banner">
+      <div class="vb-inner">
+        <div class="vtag">V3 · Stage-based journey</div>
+        <h2>„Unde ești tu acum?" — progresie în patru stadii</h2>
+        <p>Pagina e organizată pe axa stadiilor bolii. Atipic, memorabil. Mai puțin SEO-friendly, mai bun pentru pacienți deja diagnosticați.</p>
+      </div>
+      <div class="url-tag">/afectiuni/cornee/keratoconus</div>
+    </div>
+
+    <div class="inject-nav"></div>
+    <div class="container"><div class="crumbs"><a>Acasă</a><span class="sep">/</span><a>Afecțiuni</a><span class="sep">/</span><a>Cornee</a><span class="sep">/</span><b>Keratoconus</b></div></div>
+
+    <div class="hero">
+      <div class="container" style="max-width: 920px;">
+        <div class="eyebrow">Afecțiuni · Cornee</div>
+        <h1 style="font-size: 80px; line-height: 0.95;">Keratoconus.</h1>
+        <p class="lede" style="font-size: 20px; max-width: 640px; margin-top: 16px;">
+          O boală care evoluează în patru stadii. <span class="accent" style="font-weight: 800;">Unde ești tu acum?</span>
+        </p>
+      </div>
+    </div>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="kicker">Axă de progresie · stadii clinice</div>
+        <div class="axis mt-16">
+          <div class="axis-line"></div>
+          <div class="axis-line-progress"></div>
+          <div class="axis-row">
+            <div class="axis-node done"><div class="dot">1</div><div class="lbl">Incipient</div><div class="sub">dioptrii schimbătoare</div></div>
+            <div class="axis-node active"><div class="dot">2</div><div class="lbl">Moderat</div><div class="sub">halouri · fotofobie</div></div>
+            <div class="axis-node"><div class="dot">3</div><div class="lbl">Avansat</div><div class="sub">ochelarii nu mai corectează</div></div>
+            <div class="axis-node"><div class="dot">4</div><div class="lbl">Cicatrice / decompensare</div><div class="sub">indicație chirurgicală</div></div>
+          </div>
+        </div>
+
+        <div class="stage-card focus mt-32">
+          <div>
+            <div class="kicker">Stadiul 1</div>
+            <h3>Incipient</h3>
+            <p>Dioptriile încep să se schimbe mai des decât ar fi normal, astigmatismul crește de la o prescripție la alta. Vederea încă se corectează cu ochelari.</p>
+            <h4 class="mini-h mt-16">Ce facem noi</h4>
+            <div class="row">
+              <span class="chip">Tomografie MS-39</span>
+              <span class="chip">Monitorizare 6 luni</span>
+              <span class="chip">Ochelari / RGP</span>
+            </div>
+            <div class="callout mt-16"><b>De ce contează acum:</b> crosslinkingul aplicat în acest stadiu oprește boala în 90%+ din cazuri.</div>
+          </div>
+          <div>
+            <div class="ph" style="min-height: 240px; background: #fff;"><span class="ph-label">cornee · deformare minimă</span></div>
+          </div>
+        </div>
+
+        <div class="stage-card mt-16">
+          <div>
+            <div class="kicker">Stadiul 2</div>
+            <h3>Moderat</h3>
+            <p>Apar halourile nocturne, fotofobia, dificultățile la condus seara. Astigmatismul devine dificil de corectat cu ochelari standard.</p>
+            <h4 class="mini-h mt-16">Ce facem noi</h4>
+            <div class="row">
+              <span class="chip">Crosslinking</span>
+              <span class="chip outline">Lentile RGP / sclerale</span>
+              <span class="chip outline">Control 3–6 luni</span>
+            </div>
+          </div>
+          <div><div class="ph" style="min-height: 240px;"><span class="ph-label">cornee · bombare vizibilă</span></div></div>
+        </div>
+
+        <div class="stage-card mt-16">
+          <div>
+            <div class="kicker">Stadiul 3</div>
+            <h3>Avansat</h3>
+            <p>Ochelarii nu mai corectează adecvat. Astigmatismul devine neregulat. Lentilele sclerale rămân opțiunea optică, DALK intră în discuție.</p>
+            <h4 class="mini-h mt-16">Ce facem noi</h4>
+            <div class="row">
+              <span class="chip outline">Lentile sclerale</span>
+              <span class="chip">DALK (dacă e cazul)</span>
+            </div>
+          </div>
+          <div><div class="ph" style="min-height: 240px;"><span class="ph-label">cornee · astigmatism neregulat</span></div></div>
+        </div>
+
+        <div class="stage-card mt-16">
+          <div>
+            <div class="kicker">Stadiul 4</div>
+            <h3>Cicatrice / decompensare</h3>
+            <p>Apariția cicatricelor centrale sau a decompensării corneene necesită intervenție chirurgicală: DALK atunci când e posibil, keratoplastie penetrantă când nu mai e.</p>
+            <h4 class="mini-h mt-16">Ce facem noi</h4>
+            <div class="row">
+              <span class="chip">DALK</span>
+              <span class="chip outline">Keratoplastie penetrantă</span>
+            </div>
+          </div>
+          <div><div class="ph" style="min-height: 240px;"><span class="ph-label">cornee · cicatrice centrală</span></div></div>
+        </div>
+
+        <div class="cta-band mt-48">
+          <h3>Nu știi în ce stadiu ești?</h3>
+          <p>O tomografie MS-39 îți dă răspunsul în 10 minute.</p>
+          <a class="btn on-dark">Programează evaluare →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section alt">
+      <div class="container">
+        <div class="grid g2">
+          <div>
+            <div class="kicker">De citit</div>
+            <h3 class="block-h" style="color: var(--ink);">Despre crosslinking</h3>
+            <p>Procedura care oprește evoluția bolii în peste 90% din cazurile prinse la timp.</p>
+            <a class="btn ghost sm mt-16">Citește →</a>
+          </div>
+          <div>
+            <div class="kicker">FAQ</div>
+            <h3 class="block-h" style="color: var(--ink);">Întrebări frecvente</h3>
+            <div id="cond-v3-faq-mini" class="mt-16"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="inject-footer"></div>
+  </div>
+
+</section>
+
+</div><!-- /stage -->
+
+<script>
+/* ------ Data ------ */
+const HUB_CATS = [
+  {title:"Cornee", count:"7 afecțiuni", list:"Keratoconus · Distrofia Fuchs · Keratite · Herpes ocular"},
+  {title:"Cristalin", count:"2 afecțiuni", list:"Cataractă · Cataractă secundară"},
+  {title:"Vicii de refracție", count:"4 afecțiuni", list:"Miopie · Hipermetropie · Astigmatism · Presbiopie"},
+  {title:"Retină & vitros", count:"5 afecțiuni", list:"DMLV · Retinopatie diabetică · Decolare de retină"},
+  {title:"Glaucom", count:"1 afecțiune", list:"Hoțul tăcut al vederii · screening & tratament"},
+  {title:"Suprafață oculară", count:"2 afecțiuni", list:"Ochi uscat · Pterigion"},
+  {title:"Pleoape", count:"3 afecțiuni", list:"Șalazion · Ectropion · Entropion"},
+  {title:"Oftalmopediatrie", count:"4 afecțiuni", list:"Strabism · Ambliopie · ROP · Hipermetropie cong."}
+];
+const HUB_FAQ = [
+  "Ce calificare are Dr. Alina Gheorghe?",
+  "Care este diferența între o consultație de rutină și una de urgență?",
+  "Ce investigații se fac în timpul unei consultații complete?",
+  "Pot fi tratate toate afecțiunile în oricare dintre clinici?",
+  "Cât durează o consultație oftalmologică completă?",
+  "Este nevoie de trimitere de la medicul de familie?"
+];
+const HUB_SYMPTOMS = [
+  {title:"Vedere neclară la distanță", conds:"Miopie · Cataractă · Keratoconus · DMLV"},
+  {title:"Durere & roșeață", conds:"Keratită · Herpes ocular · Glaucom acut"},
+  {title:"Halouri & sensibilitate la lumină", conds:"Cataractă · Distrofia Fuchs · Keratoconus"},
+  {title:"Senzație de corp străin", conds:"Ochi uscat · Șalazion · Ectropion"},
+  {title:"Pete fixe / „perdea\" în câmpul vizual", conds:"Decolare de retină · DMLV · hemoragie"},
+  {title:"Nu sunt sigur", conds:"Vorbește cu un medic · formular scurt"}
+];
+const CORNEA_CONDITIONS = [
+  {title:"Keratoconus", tag:"Progresivă · tineri", desc:"Deformare conică a corneei. Crosslinking, lentile sclerale, DALK."},
+  {title:"Distrofia Fuchs", tag:"Degenerativă · 50+", desc:"Disfuncție endotelială. Transplant DMEK ca tratament modern."},
+  {title:"Edem cornean", tag:"Acut / post-op", desc:"Acumulare de lichid. Tratament conservator sau transplant endotelial."},
+  {title:"Keratite", tag:"Infecție / inflamație", desc:"Diagnostic etiologic esențial — bacteriene, virale, fungice."},
+  {title:"Herpes ocular", tag:"Recurent", desc:"Antivirale acute + profilaxie cronică cu aciclovir."},
+  {title:"Cicatrici & neovascularizație", tag:"Sechele", desc:"Anti-VEGF, lentile sclerale sau transplant în funcție de caz."},
+  {title:"Distrofii ereditare", tag:"Genetic", desc:"Evoluție lentă. De la monitorizare la transplant selectiv."}
+];
+const CAT_FAQ = [
+  "Ce este corneea și de ce contează atât pentru vedere?",
+  "Care sunt cele mai frecvente afecțiuni ale corneei?",
+  "Ce diferențe sunt între DMEK, DSAEK și DALK?",
+  "Cât durează recuperarea după un transplant endotelial?",
+  "Este dureros un transplant de cornee?",
+  "Ce este crosslinkingul și când este recomandat?"
+];
+const COND_FAQ = [
+  "De la ce vârstă apare keratoconusul?",
+  "Cum îmi dau seama dacă am keratoconus?",
+  "Este ereditar keratoconusul?",
+  "Ce este crosslinkingul și cât durează procedura?",
+  "După crosslinking mai am nevoie de ochelari?",
+  "Pot purta lentile de contact dacă am keratoconus?",
+  "Când este nevoie de transplant de cornee?",
+  "Pot practica sport dacă am keratoconus?"
+];
+
+/* ------ Renderers ------ */
+function faqItem(q) {
+  return `<div class="faq-item"><div class="q"><span>${q}</span><span class="plus">+</span></div></div>`;
+}
+function card(c) {
+  return `<div class="card">
+    <div class="card-eyebrow">${c.count || c.tag || ''}</div>
+    <div class="card-title">${c.title}</div>
+    <div class="card-body">${c.list || c.desc || c.conds || ''}</div>
+    <span class="card-arrow">Vezi</span>
+  </div>`;
+}
+function conditionRow(c, i) {
+  return `<div style="display: grid; grid-template-columns: 56px 1fr 2fr auto; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); align-items: center;">
+    <div style="font-size: 32px; font-weight: 800; color: var(--accent); letter-spacing: -0.02em;">${String(i+1).padStart(2,'0')}</div>
+    <div>
+      <div style="font-size: 20px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em;">${c.title}</div>
+      <div class="mono" style="margin-top: 4px;">${c.tag}</div>
+    </div>
+    <div style="color: var(--ink-2); font-size: 14px;">${c.desc}</div>
+    <a class="btn ghost sm">Citește →</a>
+  </div>`;
+}
+
+/* ------ Inject templates ------ */
+function cloneTpl(id) {
+  const t = document.getElementById(id);
+  return t.content.cloneNode(true);
+}
+document.querySelectorAll('.inject-nav').forEach(el => el.replaceWith(cloneTpl('tpl-nav')));
+document.querySelectorAll('.inject-footer').forEach(el => el.replaceWith(cloneTpl('tpl-footer')));
+
+/* ------ Inject content ------ */
+document.getElementById('hub-v1-cats').innerHTML = HUB_CATS.map(card).join('');
+document.getElementById('hub-v1-faq').innerHTML = HUB_FAQ.map(faqItem).join('');
+document.getElementById('hub-v3-cats').innerHTML = HUB_CATS.map(card).join('');
+document.getElementById('hub-v3-symptoms').innerHTML = HUB_SYMPTOMS.map(s =>
+  `<div class="card"><div class="card-eyebrow">Simptom</div><div class="card-title">${s.title}</div><div class="card-body">${s.conds}</div><span class="card-arrow">Deschide</span></div>`
+).join('');
+
+const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+document.getElementById('hub-v2-az').innerHTML = letters.map(l =>
+  `<span${'CDHIKPRSV'.includes(l) ? ' class="active"' : ''}>${l}</span>`
+).join('');
+
+document.getElementById('cat-v1-conditions').innerHTML = CORNEA_CONDITIONS.map(card).join('');
+document.getElementById('cat-v1-faq').innerHTML = CAT_FAQ.map(faqItem).join('');
+document.getElementById('cat-v2-conditions').innerHTML = CORNEA_CONDITIONS.map(card).join('');
+document.getElementById('cat-v2-faq').innerHTML = CAT_FAQ.map(faqItem).join('');
+document.getElementById('cat-v3-conditions').innerHTML = CORNEA_CONDITIONS.map((c,i) => conditionRow(c,i)).join('');
+document.getElementById('cat-v3-faq').innerHTML = CAT_FAQ.map(faqItem).join('');
+
+document.getElementById('cond-v1-faq').innerHTML = COND_FAQ.map(faqItem).join('');
+document.getElementById('cond-v2-faq').innerHTML = COND_FAQ.map(faqItem).join('');
+document.getElementById('cond-v3-faq-mini').innerHTML = COND_FAQ.slice(0,4).map(faqItem).join('');
+
+/* ------ Switcher logic ------ */
+function setActive(container, key, val) {
+  container.querySelectorAll('button').forEach(b => {
+    b.classList.toggle('active', b.dataset[key] === val);
+  });
+}
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('visible', p.dataset.page === page));
+  setActive(document.getElementById('page-switcher'), 'page', page);
+  localStorage.setItem('ofta_page', page);
+}
+function showVariant(variant) {
+  document.querySelectorAll('.page.visible .variant').forEach(v => v.classList.remove('visible'));
+  const target = document.querySelector(`.page.visible .variant[data-variant="${variant}"]`);
+  if (target) target.classList.add('visible');
+  setActive(document.getElementById('variant-switcher'), 'variant', variant);
+  localStorage.setItem('ofta_variant', variant);
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+document.getElementById('page-switcher').addEventListener('click', e => {
+  if (e.target.tagName !== 'BUTTON') return;
+  showPage(e.target.dataset.page);
+  const v = localStorage.getItem('ofta_variant') || '1';
+  showVariant(v);
+});
+document.getElementById('variant-switcher').addEventListener('click', e => {
+  if (e.target.tagName !== 'BUTTON') return;
+  showVariant(e.target.dataset.variant);
+});
+
+const initPage = localStorage.getItem('ofta_page') || 'hub';
+const initVar = localStorage.getItem('ofta_variant') || '1';
+showPage(initPage);
+showVariant(initVar);
+</script>
+
+</body>
+</html>
